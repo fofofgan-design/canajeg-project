@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CANAJEGG 2026 – Inscription officielle</title>
+  <link rel="icon" type="image/png" href="Jegga.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- FOND ANIMÉ -->
+  <div class="scene">
+    <div class="aurora"></div>
+    <div class="grid-overlay"></div>
+    <canvas id="particles-canvas"></canvas>
+  </div>
+
+  <!-- PAGE 1 — CODE D'ACCÈS + SLIDESHOW -->
+  <div id="page-code" class="fullpage">
+
+    <!-- Slideshow 6 photos -->
+    <div class="slideshow" id="slideshow">
+      <div class="slide active" style="background-image:url('1.jpeg')"></div>
+      <div class="slide"       style="background-image:url('2.jpeg')"></div>
+      <div class="slide"       style="background-image:url('3.jpeg')"></div>
+      <div class="slide"       style="background-image:url('4.jpeg')"></div>
+      <div class="slide"       style="background-image:url('5.jpeg')"></div>
+      <div class="slide"       style="background-image:url('6.jpg')"></div>
+      <div class="slide-overlay"></div>
+    </div>
+
+    <!-- Indicateurs -->
+    <div class="slide-dots" id="slide-dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <!-- Contenu centré -->
+    <div class="page1-content">
+
+      <!-- Logos -->
+      <div class="logos-bar">
+        <div class="logo-slot">
+          <img src="logogg.png" alt="EGG-Avédji" class="logo" id="logo-eglise"
+               onerror="this.style.display='none';document.getElementById('ph-eglise').style.display='flex'" />
+          <div class="logo-ph" id="ph-eglise"><span class="ph-icon">🏛️</span><span class="ph-label">Église</span></div>
+        </div>
+        <div class="logo-divider"></div>
+        <div class="logo-slot">
+          <img src="logo1.png" alt="CANAJEGG 2026" class="logo logo-cana" id="logo-camp"
+               onerror="this.style.display='none';document.getElementById('ph-camp').style.display='flex'" />
+          <div class="logo-ph" id="ph-camp" style="display:none"><span class="ph-icon">⛺</span><span class="ph-label">Camp</span></div>
+        </div>
+        <div class="logo-divider"></div>
+        <div class="logo-slot">
+          <img src="Jegga.jpeg" alt="Jegga Jeunesse" class="logo logo-jegga" id="logo-jeunesse"
+               onerror="this.style.display='none';document.getElementById('ph-jeunesse').style.display='flex'" />
+          <div class="logo-ph" id="ph-jeunesse" style="display:none"><span class="ph-icon">✨</span><span class="ph-label">Jeunesse</span></div>
+        </div>
+      </div>
+
+      <!-- Titre -->
+      <h1 class="hero-title" aria-label="CANAJEGG">
+        <span class="letter" style="--i:0">C</span><span
+              class="letter" style="--i:1">A</span><span
+              class="letter" style="--i:2">N</span><span
+              class="letter accent" style="--i:3">A</span><span
+              class="letter" style="--i:4">J</span><span
+              class="letter accent" style="--i:5">E</span><span
+              class="letter" style="--i:6">G</span><span
+              class="letter" style="--i:7">G</span>
+      </h1>
+      <div class="hero-tag">Camp National · 4e édition · 2026</div>
+      <p class="hero-sub" style="text-align: center;">16 – 22 août 2026 · Défalé<br/>Rejoins-nous pour un camp inoubliable de foi, fraternité et de<br/> découverte! Place limité inscris-toi vite.</p>
+
+      <!-- Chips -->
+      <div class="chips-row">
+        <div class="chip"><span class="chip-icon">💰</span><span><strong>2 000 FCFA</strong><br/><small>Frais d'inscription</small></span></div>
+        <div class="chip"><span class="chip-icon">📅</span><span><strong>Clôture 31 Mai</strong><br/><small>Places limitées</small></span></div>
+      </div>
+     
+      <!-- COMPTE À REBOURS -->
+    <div class="countdown-wrap">
+      <p class="countdown-eyebrow">⏳ Fermeture des inscriptions dans</p>
+      <div class="countdown">
+        <div class="cb"><span class="cb-n" data-unit="j">--</span><span class="cb-l">Jours</span></div>
+          <span class="cb-sep">:</span>
+          <div class="cb"><span class="cb-n" data-unit="h">--</span><span class="cb-l">Heures</span></div>
+          <span class="cb-sep">:</span>
+        <div class="cb"><span class="cb-n" data-unit="m">--</span><span class="cb-l">Min</span></div>
+          <span class="cb-sep">:</span>
+        <div class="cb"><span class="cb-n" data-unit="s">--</span><span class="cb-l">Sec</span></div>
+      </div>
+    </div>
+    
+      <!-- Carte code d'accès -->
+      <div class="glass-card code-card" id="card-code">
+        <div class="lock-ring">🔐</div>
+        <h2 class="card-heading">Accès au formulaire</h2>
+        <p class="card-intro">
+          Entre le <strong>code reçu</strong> après confirmation de ton paiement<br/>
+          de <span class="gold-text">2 000 FCFA</span> pour accéder à la fiche d'inscription.
+        </p>
+
+        <div class="code-input-wrap">
+          <input
+            type="text"
+            id="code-input"
+            class="code-input"
+            maxlength="8"
+            placeholder="XXXXXXXX"
+            autocomplete="off"
+            oninput="this.value=this.value.toUpperCase().replace(/\s/g,'');verifierCode()"
+            onkeydown="if(event.key==='Enter')accederFormulaire()"
+          />
+        </div>
+        <div class="code-error" id="code-error">❌ Code incorrect. Vérifie ton message.</div>
+
+        <button class="btn-primary" id="btn-code" onclick="accederFormulaire()" disabled>
+          Accéder au formulaire →
+        </button>
+        <p class="code-hint">Pas encore de code ? Effectue ton paiement d'abord.</p>
+      </div>
+
+    </div><!-- /page1-content -->
+  </div><!-- /page-code -->
+
+
+  <!-- PAGE 2 — FORMULAIRE D'INSCRIPTION -->
+  <div id="page-form" class="hidden">
+  <main class="page">
+
+    <!-- LOGOS -->
+    <div class="logos-bar">
+      <div class="logo-slot">
+        <img src="logogg.png" alt="EGG-Avédji" class="logo"
+             onerror="this.style.display='none'" />
+      </div>
+      <div class="logo-divider"></div>
+      <div class="logo-slot">
+        <img src="logo1.png" alt="CANAJEGG 2026" class="logo logo-cana"
+             onerror="this.style.display='none'" />
+      </div>
+      <div class="logo-divider"></div>
+      <div class="logo-slot">
+        <img src="Jegga.jpeg" alt="Jegga Jeunesse" class="logo logo-jegga"
+             onerror="this.style.display='none'" />
+      </div>
+    </div>
+
+    <!-- TITRE -->
+    <header class="hero">
+      <div class="hero-tag">Camp des Jeunes · 2026</div>
+      <h1 class="hero-title" aria-label="CANAJEGG">
+        <span class="letter" style="--i:0">C</span><span
+              class="letter" style="--i:1">A</span><span
+              class="letter" style="--i:2">N</span><span
+              class="letter accent" style="--i:3">A</span><span
+              class="letter" style="--i:4">J</span><span
+              class="letter accent" style="--i:5">E</span><span
+              class="letter" style="--i:6">G</span><span
+              class="letter" style="--i:7">G</span>
+      </h1>
+      <p class="hero-sub" style="text-align: center;">
+        16 – 22 août 2026 · Défalé <br/>
+        Une rencontre de foi, de fraternité et d'excellence.<br/>
+        Inscris-toi et vis l'expérience qui va changer ta vie.
+      </p>
+    </header>
+
+    <!-- CHIPS -->
+    <div class="chips-row">
+      <div class="chip"><span class="chip-icon">💰</span><span><strong>2 000 FCFA</strong><br/><small>Frais d'inscription</small></span></div>
+      <div class="chip"><span class="chip-icon">📅</span><span><strong>Clôture Mai</strong><br/><small>Places limitées</small></span></div>
+    </div>
+
+    <!-- COMPTE À REBOURS -->
+    <div class="countdown-wrap">
+      <p class="countdown-eyebrow">⏳ Fermeture des inscriptions dans</p>
+      <div class="countdown">
+       <div class="cb"><span class="cb-n" data-unit="j">--</span><span class="cb-l">Jours</span></div>
+         <span class="cb-sep">:</span>
+      <div class="cb"><span class="cb-n" data-unit="h">--</span><span class="cb-l">Heures</span></div>
+        <span class="cb-sep">:</span>
+      <div class="cb"><span class="cb-n" data-unit="m">--</span><span class="cb-l">Min</span></div>
+       <span class="cb-sep">:</span>
+       <div class="cb"><span class="cb-n" data-unit="s">--</span><span class="cb-l">Sec</span></div>
+      </div>
+    </div>
+
+    <!-- FORMULAIRE -->
+    <div class="glass-card" id="step-form">
+      <div class="step-badge step-gold">Fiche d'inscription</div>
+      <h2 class="card-heading">📋 Renseigne tes informations</h2>
+
+      <div id="form-fields">
+        <div class="field-row">
+          <div class="field">
+            <label for="prenom">Prénom <span class="req">*</span></label>
+            <input type="text" id="prenom" placeholder="Ton prénom" />
+          </div>
+          <div class="field">
+            <label for="nom">Nom <span class="req">*</span></label>
+            <input type="text" id="nom" placeholder="Ton nom" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="sexe">Sexe <span class="req">*</span></label>
+          <select id="sexe">
+            <option value="">— Sélectionner —</option>
+            <option>Masculin</option>
+            <option>Féminin</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tel">Téléphone <span class="req">*</span></label>
+          <input type="tel" id="tel" placeholder="+228 90 00 00 00" />
+        </div>
+        <div class="field">
+          <label for="quartier">Quartier de résidence <span class="req">*</span></label>
+          <input type="text" id="quartier" placeholder="Ton quartier" />
+        </div>
+        <div class="field">
+          <label for="eglise">Église de provenance <span class="req">*</span></label>
+          <input type="text" id="eglise" placeholder="Nom de ton église locale" />
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="opt">(facultatif)</span></label>
+          <input type="email" id="email" placeholder="ton@email.com" />
+        </div>
+        <div class="field">
+          <label for="quartier">Allergie ou maladie à signaler<span class="req">*</span></label>
+          <input type="text" id="Allergie ou maladie à signaler" placeholder="une Allergie ou maladie à signaler" />
+        </div>
+        <button class="btn-primary btn-gold" onclick="soumettre()">
+          ✅ Envoyer ma fiche d'inscription
+        </button>
+        <p class="form-note">* Champs obligatoires · Données confidentielles</p>
+      </div>
+
+      <!-- Succès -->
+      <div class="success hidden" id="success">
+        <div class="success-ring">✓</div>
+        <h3>Inscription confirmée !</h3>
+        <p>Bienvenue dans l'aventure,</p>
+        <div class="success-name" id="success-name"></div>
+        <p class="success-note">
+          Ta fiche a bien été enregistrée. Garde ta preuve de paiement précieusement.<br/>
+          Que Dieu bénisse ce camp ! 🙏
+        </p>
+        <button class="btn-outline" onclick="resetTout()">← Nouvelle inscription</button>
+      </div>
+    </div>
+
+    <footer>© 2026 CANAJEGG · Tous droits réservés</footer>
+
+  </main>
+  </div><!-- /page-form -->
+
+  <script src="script.js"></script>
+</body>
+</html>
